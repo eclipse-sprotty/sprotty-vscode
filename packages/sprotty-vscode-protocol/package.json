@@ -28,7 +28,7 @@
   "main": "lib/index",
   "types": "lib/index",
   "dependencies": {
-    "sprotty-protocol": "^1.0.0",
+    "sprotty-protocol": "^2.0.0",
     "vscode-languageserver-protocol": "^3.18.0",
     "vscode-messenger-common": "^0.6.1"
   },

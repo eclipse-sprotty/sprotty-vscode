@@ -82,8 +82,8 @@ export abstract class SprottyStarter {
         container.bind(VsCodeApi).toConstantValue(this.vscodeApi);
         container.bind(VsCodeMessenger).toConstantValue(this.messenger);
         container.bind(VscodeDiagramWidget).toSelf().inSingletonScope();
-        container.bind(VscodeDiagramWidgetFactory).toFactory(context => {
-            return () => context.container.get<VscodeDiagramWidget>(VscodeDiagramWidget);
+        container.bind<VscodeDiagramWidgetFactory>(VscodeDiagramWidgetFactory).toFactory(context => {
+            return () => context.get<VscodeDiagramWidget>(VscodeDiagramWidget);
         });
         container.bind(SprottyDiagramIdentifier).toConstantValue(diagramIdentifier);
         container.bind(VscodeDiagramServer).toSelf().inSingletonScope();

@@ -13,13 +13,13 @@
  *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  ********************************************************************************/
-import { inject, injectable } from 'inversify';
+import { inject, injectable, injectFromBase } from 'inversify';
 import {
-    IContextMenuItemProvider, MenuItem, PopupHoverMouseListener, SButtonImpl, SButtonSchema,
+    IContextMenuItemProvider, MenuItem, PopupHoverMouseListener, SButtonImpl,
     SModelElementImpl, SModelRootImpl, EMPTY_ROOT
 } from 'sprotty';
 import {
-    Action, HtmlRoot, Point, RequestPopupModelAction, SModelElement, SModelRoot, SetPopupModelAction
+    Action, HtmlRoot, Point, RequestPopupModelAction, SButton, SModelElement, SModelRoot, SetPopupModelAction
 } from 'sprotty-protocol';
 import { WorkspaceEditAction } from 'sprotty-vscode-protocol/lib/lsp/editing';
 import { CodeAction, Range } from 'vscode-languageserver-protocol';
@@ -67,7 +67,7 @@ export class CodeActionPopupPaletteProvider implements IRootPopupModelProvider {
     }
 }
 
-export interface PaletteButtonSchema extends SButtonSchema {
+export interface PaletteButtonSchema extends SButton {
     codeActionKind: string;
     range: Range;
 }
@@ -77,6 +77,7 @@ export class PaletteButton extends SButtonImpl {
     range: Range;
 }
 
+@injectFromBase()
 @injectable()
 export class PaletteMouseListener extends PopupHoverMouseListener {
 

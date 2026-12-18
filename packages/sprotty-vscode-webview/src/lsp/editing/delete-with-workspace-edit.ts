@@ -14,15 +14,17 @@
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  ********************************************************************************/
 
-import { inject, injectable } from 'inversify';
+import { inject, injectable, injectFromBase } from 'inversify';
 import {
-    CommandExecutionContext, isSelectable, SChildElementImpl, SEdgeImpl, Selectable, SModelElementImpl,
+    CommandExecutionContext, isSelectable, SChildElementImpl, SEdgeImpl, SModelElementImpl,
     TYPES, Command, CommandReturn, IActionDispatcher
 } from 'sprotty';
+import { Selectable } from 'sprotty-protocol';
 import { DeleteWithWorkspaceEditAction, WorkspaceEditAction } from 'sprotty-vscode-protocol/lib/lsp/editing';
 import { Range, TextEdit, WorkspaceEdit } from 'vscode-languageserver-protocol';
 import { getRange, getURI, isTraceable, Traceable } from './traceable';
 
+@injectFromBase()
 @injectable()
 export class DeleteWithWorkspaceEditCommand extends Command {
     static readonly KIND = DeleteWithWorkspaceEditAction.KIND;

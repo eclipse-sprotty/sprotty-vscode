@@ -14,6 +14,7 @@
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  ********************************************************************************/
 
+import { injectable, injectFromBase } from 'inversify';
 import { SModelElementImpl, MouseListener, findParent } from 'sprotty';
 import { Action, OpenAction, SModelElement } from 'sprotty-protocol';
 import { Range } from 'vscode-languageserver-protocol';
@@ -59,6 +60,8 @@ export function getURI(traceable: Traceable): URI {
     });
 }
 
+@injectFromBase()
+@injectable()
 export class TraceableMouseListener extends MouseListener {
     override doubleClick(target: SModelElementImpl, event: WheelEvent): (Action | Promise<Action>)[] {
         const traceable = findParent(target, (element) => isTraceable(element));

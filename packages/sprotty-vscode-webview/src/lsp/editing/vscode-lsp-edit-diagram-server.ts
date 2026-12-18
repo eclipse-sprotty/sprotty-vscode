@@ -14,6 +14,7 @@
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  ********************************************************************************/
 
+import { injectable, injectFromBase } from 'inversify';
 import { ActionHandlerRegistry, EditLabelAction } from 'sprotty';
 import {
     Action, getBasicType, getSubType, SModelElement as SModelElementSchema, findElement
@@ -23,6 +24,8 @@ import { LspLabelEditAction, WorkspaceEditAction } from 'sprotty-vscode-protocol
 import { VscodeDiagramServer } from '../../vscode-diagram-server';
 import { getRange, getURI, isTraceable } from './traceable';
 
+@injectFromBase()
+@injectable()
 export class VscodeLspEditDiagramServer extends VscodeDiagramServer {
 
     override initialize(registry: ActionHandlerRegistry) {
