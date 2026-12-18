@@ -27,5 +27,8 @@
     "examples/states-langium/extension",
     "examples/states-langium/language-server",
     "examples/states-langium/webview"
-  ]
+  ],
+  "resolutions": {
+    "**/langium-sprotty/sprotty-protocol": "^2.0.0"
+  }
 }

@@ -13,8 +13,11 @@
  *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  ********************************************************************************/
+import { injectable, injectFromBase } from 'inversify';
 import { ManhattanEdgeRouter, SRoutableElementImpl, ManhattanRouterOptions, edgeInProgressID } from 'sprotty';
 
+@injectFromBase()
+@injectable()
 export class CustomRouter extends ManhattanEdgeRouter {
     override getOptions(edge: SRoutableElementImpl): ManhattanRouterOptions {
         const defaultOptions = super.getOptions(edge);

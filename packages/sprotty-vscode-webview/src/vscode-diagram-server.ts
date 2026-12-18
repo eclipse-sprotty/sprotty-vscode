@@ -13,7 +13,7 @@
  *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  ********************************************************************************/
-import { inject, optional } from 'inversify';
+import { inject, injectable, injectFromBase, optional } from 'inversify';
 import {
     ActionHandlerRegistry, DiagramServerProxy, SelectCommand, ServerStatusAction
 } from 'sprotty';
@@ -25,6 +25,8 @@ import { VscodeDiagramWidgetFactory } from './vscode-diagram-widget';
 import { IRootPopupModelProvider } from './root-popup-model-provider';
 import { VsCodeMessenger } from './services';
 
+@injectFromBase()
+@injectable()
 export class VscodeDiagramServer extends DiagramServerProxy {
 
     @inject(VsCodeMessenger) messenger: Messenger;

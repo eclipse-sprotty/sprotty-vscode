@@ -15,11 +15,12 @@
  ********************************************************************************/
 
 /** @jsx svg */
-import { injectable } from 'inversify';
+import { injectable, injectFromBase } from 'inversify';
 import { VNode } from 'snabbdom';
 import { PolylineEdgeView, RenderingContext, SEdgeImpl, svg, IView, SPortImpl } from 'sprotty';
 import { Point, toDegrees } from 'sprotty-protocol';
 
+@injectFromBase()
 @injectable()
 export class PolylineArrowEdgeView extends PolylineEdgeView {
 

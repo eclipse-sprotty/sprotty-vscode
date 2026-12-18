@@ -15,10 +15,10 @@
  ********************************************************************************/
 
 import {
-    CreatingOnDrag, EdgePlacement, ManhattanEdgeRouter, RectangularNode, RectangularPort,
+    CreatingOnDrag, ManhattanEdgeRouter, RectangularNode, RectangularPort,
     SEdgeImpl, SLabelImpl, SRoutableElementImpl
 } from 'sprotty';
-import { Action, CreateElementAction, SEdge } from 'sprotty-protocol';
+import { Action, CreateElementAction, EdgePlacement, SEdge } from 'sprotty-protocol';
 
 export class StatesEdge extends SEdgeImpl {
     override routerKind = ManhattanEdgeRouter.KIND;

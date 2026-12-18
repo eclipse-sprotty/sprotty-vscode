@@ -28,7 +28,9 @@
   "main": "lib/index",
   "types": "lib/index",
   "dependencies": {
-    "sprotty": "^1.0.0",
+    "inversify": "~8.2",
+    "reflect-metadata": "~0.2.2",
+    "sprotty": "^2.0.0",
     "sprotty-vscode-protocol": "^1.1.0",
     "vscode-messenger-webview": "^0.6.1",
     "vscode-uri": "^3.1.0"

@@ -31,7 +31,7 @@ import { CustomRouter } from './custom-edge-router';
 import { CreateTransitionPort, StatesEdge, StatesNode } from './model';
 import { PolylineArrowEdgeView, TriangleButtonView } from './views';
 
-const statesDiagramModule = new ContainerModule((bind, unbind, isBound, rebind) => {
+const statesDiagramModule = new ContainerModule(({ bind, unbind, isBound, rebind }) => {
     rebind(TYPES.ILogger).to(ConsoleLogger).inSingletonScope();
     rebind(TYPES.LogLevel).toConstantValue(LogLevel.warn);
     rebind(ManhattanEdgeRouter).to(CustomRouter).inSingletonScope();
@@ -69,8 +69,7 @@ export function createStateDiagramContainer(widgetId: string): Container {
     loadDefaultModules(container, { exclude: [ labelEditUiModule ] });
     container.load(statesDiagramModule);
     overrideViewerOptions(container, {
-        needsClientLayout: true,
-        needsServerLayout: true,
+        microLayoutOnModelUpdate: true,
         baseDiv: widgetId,
         hiddenDiv: widgetId + '_hidden'
     });

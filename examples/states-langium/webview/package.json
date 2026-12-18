@@ -27,8 +27,7 @@
     "css"
   ],
   "dependencies": {
-    "reflect-metadata": "^0.2.2",
-    "sprotty": "^1.4.0",
+    "sprotty": "^2.0.0",
     "sprotty-vscode-webview": "^1.1.0"
   },
   "devDependencies": {
